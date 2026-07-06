@@ -77,13 +77,55 @@ label {
 }
 
 .checkout-btn:hover {
-  background-color: #45a049;
+  opacity: 0.98;
+  transform: translateY(-1px);
 }
 
+.checkout-card {
+  background-color: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 22px 60px rgba(15, 31, 86, 0.08);
+  padding: 28px 30px;
+}
 
+.container-checkout {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.container-checkout .form-control,
+.container-checkout input[type=text] {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e6ef;
+  background-color: #fbfbfe;
+  font-size: 15px;
+}
+
+.checkout-btn {
+  display: inline-block;
+  background-image: linear-gradient(135deg, #D10024 0%, #FF5D7D 100%);
+  color: #fff;
+  border: none;
+  width: 100%;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 17px;
+  padding: 14px 0;
+  font-weight: 700;
+}
+
+.checkout-btn:hover {
+  opacity: 0.98;
+  transform: translateY(-1px);
+}
 
 hr {
-  border: 1px solid lightgrey;
+  border: 1px solid #e6e8f3;
 }
 
 span.price {
@@ -114,7 +156,7 @@ span.price {
 		
 		echo'
 			<div class="col-75">
-				<div class="container-checkout">
+				<div class="container-checkout checkout-card">
 				<form id="checkout_form" action="checkout_process.php" method="POST" class="was-validated">
 
 					<div class="row-checkout">
