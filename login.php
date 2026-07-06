@@ -51,18 +51,14 @@ if(isset($_POST["email"]) && isset($_POST["password"])){
 			}
 			//if user is login from page we will send login_success
 			echo "login_success";
-			$BackToMyPage = $_SERVER['HTTP_REFERER'];
-				if(!isset($BackToMyPage)) {
-					header('Location: '.$BackToMyPage);
-					echo"<script type='text/javascript'>
-					
-					</script>";
-				} else {
-					echo "<script> location.href='index.php'; </script>" ;// default page
-				} 
-				
-			
-            exit;
+			$BackToMyPage = $_SERVER['HTTP_REFERER'] ?? "";
+			if (!empty($BackToMyPage)) {
+				header('Location: '.$BackToMyPage);
+				exit;
+			} else {
+				header('Location: index.php');
+				exit;
+			}
 
 		}else{
                 $email = mysqli_real_escape_string($con,$_POST["email"]);
