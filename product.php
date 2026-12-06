@@ -57,7 +57,7 @@ include "header.php";
 					
 					<?php 
 								include 'db.php';
-								$product_id = $_GET['p'];
+								$product_id = intval($_GET['p']);
 								
 								$sql = " SELECT * FROM products ";
 								$sql = " SELECT * FROM products WHERE product_id = $product_id";
@@ -450,7 +450,7 @@ include "header.php";
 								?>	
 								<?php
                     include 'db.php';
-								$product_id = $_GET['p'];
+								$product_id = intval($_GET['p']);
                     
 					$product_query = "SELECT * FROM products,categories WHERE product_cat=cat_id AND product_id BETWEEN $product_id AND $product_id+3";
                 $run_query = mysqli_query($con,$product_query);
